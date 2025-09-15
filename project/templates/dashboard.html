@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Class: <span class="text-blue-600">{{ class_id }}</span></h2>
+        <div class="flex items-center space-x-2 mt-4 md:mt-0">
+            <a href="{{ url_for('logout') }}" class="py-2 px-4 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300 transition-colors">Logout</a>
+            <a href="{{ url_for('manage_students') }}" class="py-2 px-4 bg-indigo-600 text-white font-semibold rounded-md hover:bg-indigo-700 transition-colors">Manage Students</a>
+            <a href="{{ url_for('take_attendance') }}" class="py-2 px-4 bg-teal-600 text-white font-semibold rounded-md hover:bg-teal-700 transition-colors">Take Attendance</a>
+        </div>
+    </div>
+    
+    <div class="mt-6">
+        <h3 class="text-xl font-semibold mb-4">Today's Attendance Summary</h3>
+        <div id="attendance-summary" class="bg-gray-50 p-4 rounded-lg">
+            {% if summary %}
+                <p class="text-lg font-bold text-gray-800">Date: {{ summary.date }}</p>
+                <p class="text-gray-600 mt-2">Total Students: {{ summary.total }}</p>
+                <p class="text-gray-600">Students Present: <span class="text-green-600 font-bold">{{ summary.present }}</span></p>
+                <p class="text-gray-600">Students Absent: <span class="text-red-600 font-bold">{{ summary.absent }}</span></p>
+            {% else %}
+                <p class="text-gray-500">No attendance records for today. Take attendance to see a summary.</p>
+            {% endif %}
+        </div>
+
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Reports</h3>
+            <div class="flex space-x-2">
+                <a href="{{ url_for('download_report', period='daily') }}" class="py-2 px-4 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600 transition-colors">Daily Report</a>
+                <a href="{{ url_for('download_report', period='weekly') }}" class="py-2 px-4 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600 transition-colors">Weekly Report</a>
+                <a href="{{ url_for('download_report', period='monthly') }}" class="py-2 px-4 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600 transition-colors">Monthly Report</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
